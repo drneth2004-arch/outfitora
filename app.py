@@ -23,10 +23,26 @@ st.markdown("""
 <style>
 .stApp {
     background-color: #fff8fb;
+    color: #333333;
 }
+
+.stApp p, .stApp label,
+.stApp span, .stApp div {
+    color: #333333;
+}
+
 h1, h2, h3 {
-    color: #ad477b;
+    color: #ad477b !important;
 }
+
+.stButton button {
+    background-color: #ad477b;
+    color: white !important;
+    border-radius: 12px;
+    width: 100%;
+}
+</style>
+""", unsafe_allow_html=True)
 .stButton button {
     background-color: #ad477b;
     color: white;
