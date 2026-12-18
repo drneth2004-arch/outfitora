@@ -192,5 +192,43 @@ else:
         if "result" in st.session_state:
             del st.session_state.result
         st.rerun()
+        
+# ABOUT OUTFITORA
+st.divider()
+
+with st.expander("ℹ️ About OUTFITORA"):
+
+    st.subheader("Our Mission 💗")
+
+    st.write(
+        "OUTFITORA is a smart fashion recommendation "
+        "system that helps users discover outfit ideas "
+        "based on their personal preferences."
+    )
+
+    st.subheader("Technology Used")
+
+    st.write("• Python")
+    st.write("• Streamlit")
+    st.write("• Rule-Based Expert System")
+
+    st.subheader("How It Works")
+
+    st.write("1. User selects an occasion.")
+    st.write("2. User selects the weather.")
+    st.write("3. User chooses a preferred colour.")
+    st.write("4. User selects a fashion style.")
+    st.write("5. The recommendation engine applies "
+             "predefined fashion rules.")
+    st.write("6. OUTFITORA displays a suggested outfit.")
+
+    st.subheader("Future Improvements")
+
+    st.write(
+        "• Machine-learning-based recommendations"
+        "\n• AI-generated outfit images"
+        "\n• Personalised fashion suggestions"
+    )
+
 
 st.caption("OUTFITORA | AI FASHION STYLIST")
