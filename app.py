@@ -1,15 +1,19 @@
 
 import streamlit as st
 
-# ---------------- PAGE SETTINGS ----------------
+# ==================================================
+# PAGE SETTINGS
+# ==================================================
 
 st.set_page_config(
-    page_title="OUTFITORA",
+    page_title="OUTFITORA | Fashion Stylist",
     page_icon="👗",
     layout="centered"
 )
 
-# ---------------- SESSION STATE ----------------
+# ==================================================
+# SESSION STATE
+# ==================================================
 
 defaults = {
     "profile": None,
@@ -21,54 +25,130 @@ for key, value in defaults.items():
         st.session_state[key] = value
 
 
-# ---------------- DESIGN ----------------
+# ==================================================
+# ELEGANT LUXURY DESIGN
+# ==================================================
 
 st.markdown("""
 <style>
+
+/* Main background */
+
 .stApp {
-    background-color: #fff5f9;
-    color: #333333;
+    background: #FFF9F6;
+    color: #40343A;
 }
 
-h1, h2, h3, h4, p, label,
-.stMarkdown, [data-testid="stWidgetLabel"] {
-    color: #333333 !important;
+/* Main layout */
+
+.block-container {
+    max-width: 850px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
 }
 
-.stButton > button {
-    background-color: #ad477b;
-    color: white !important;
-    border: none;
-    border-radius: 12px;
-    padding: 10px 20px;
-    font-weight: bold;
+/* Main title */
+
+h1 {
+    color: #9D5275 !important;
+    font-family: Georgia, serif !important;
+    font-size: 3rem !important;
+    letter-spacing: 2px;
 }
 
-.stButton > button p {
-    color: white !important;
+/* Section headings */
+
+h2, h3, h4 {
+    color: #694653 !important;
+    font-family: Georgia, serif !important;
 }
 
-input, textarea,
+/* Normal text */
+
+p, label, li,
+.stMarkdown,
+[data-testid="stWidgetLabel"] {
+    color: #51434A !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+}
+
+/* Input fields */
+
+input, textarea {
+    background: #FFFFFF !important;
+    color: #40343A !important;
+    border: 1px solid #E6CCD6 !important;
+    border-radius: 10px !important;
+}
+
+/* Dropdown fields */
+
 [data-baseweb="select"] > div {
-    background-color: white !important;
-    color: #333333 !important;
+    background: #FFFFFF !important;
+    color: #40343A !important;
+    border-color: #E6CCD6 !important;
+    border-radius: 10px !important;
 }
 
-[data-testid="stForm"] {
-    background-color: #fff5f9;
-    border: 1px solid #f1c6dc;
-    border-radius: 15px;
-    padding: 15px;
+/* Buttons */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background: #A85F7D !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 12px !important;
+    min-height: 46px;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    transition: 0.2s ease;
 }
+
+.stButton > button p,
+.stFormSubmitButton > button p {
+    color: #FFFFFF !important;
+}
+
+/* Dividers */
+
+hr {
+    border-color: #EBD9DF !important;
+}
+
+/* Expanders */
+
+[data-testid="stExpander"] {
+    background: #FFF1F4;
+    border: 1px solid #EAD2DC;
+    border-radius: 14px;
+}
+
+/* Alerts */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Captions */
+
+.stCaption {
+    color: #967784 !important;
+    letter-spacing: 1px;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
 
-# ---------------- OUTFIT RECOMMENDATION ENGINE ----------------
+# ==================================================
+# OUTFIT RECOMMENDATION ENGINE
+# ==================================================
 
 def recommend_outfit(occasion, weather, colour, style):
 
     outfits = {
+
         "Casual": [
             ("Basic T-shirt", "Straight-leg jeans", "White sneakers"),
             ("Casual blouse", "Wide-leg trousers", "Flat sandals"),
@@ -176,20 +256,36 @@ def recommend_outfit(occasion, weather, colour, style):
     }
 
 
-# ---------------- HEADER ----------------
+# ==================================================
+# HEADER
+# ==================================================
 
-st.title("👗 OUTFITORA")
-st.caption("YOUR PERSONAL AI FASHION STYLIST")
+st.title("OUTFITORA")
+
+st.caption("THE ART OF PERSONAL STYLE")
+
+st.markdown(
+    "<p style='color:#967784; letter-spacing:2px;'>"
+    "ELEGANT • EFFORTLESS • UNIQUELY YOU"
+    "</p>",
+    unsafe_allow_html=True
+)
+
 st.divider()
 
 
-# ---------------- PROFILE CREATION ----------------
+# ==================================================
+# PROFILE CREATION
+# ==================================================
 
 if st.session_state.profile is None:
 
-    st.header("Welcome to OUTFITORA 💗")
+    st.header("Welcome to OUTFITORA")
 
-    st.write("Let's create your fashion profile!")
+    st.write(
+        "Create your profile and begin your personal "
+        "fashion styling experience."
+    )
 
     with st.form("profile_form"):
 
@@ -226,7 +322,9 @@ if st.session_state.profile is None:
             ]
         )
 
-        submitted = st.form_submit_button("Continue ✨")
+        submitted = st.form_submit_button(
+            "CONTINUE ✨"
+        )
 
         if submitted:
 
@@ -245,27 +343,36 @@ if st.session_state.profile is None:
                 st.warning("Please enter your name.")
 
 
-# ---------------- MAIN DASHBOARD ----------------
+# ==================================================
+# MAIN DASHBOARD
+# ==================================================
 
 else:
 
     profile = st.session_state.profile
 
-    st.success(f"Welcome, {profile['name']}! 💗")
+    st.success(
+        f"Welcome, {profile['name']}! 💗"
+    )
 
-    st.subheader("Your Fashion Profile")
+    st.header("Your Fashion Profile")
 
-    st.write("👤 **Name:**", profile["name"])
-    st.write("🎂 **Age:**", profile["age"])
-    st.write("👗 **Body shape:**", profile["body_shape"])
-    st.write("🎨 **Skin tone:**", profile["skin_tone"])
+    st.write("**Name:**", profile["name"])
+    st.write("**Age:**", profile["age"])
+    st.write("**Body shape:**", profile["body_shape"])
+    st.write("**Skin tone:**", profile["skin_tone"])
 
     st.divider()
 
-    st.header("✨ Create Your Outfit")
+    st.header("Create Your Outfit")
+
+    st.write(
+        "Choose your preferences to discover "
+        "your next outfit inspiration."
+    )
 
     occasion = st.selectbox(
-        "Choose occasion",
+        "Occasion",
         [
             "Casual", "Birthday Party", "Office",
             "University", "Travel", "Dinner",
@@ -274,12 +381,12 @@ else:
     )
 
     weather = st.selectbox(
-        "Choose weather",
+        "Weather",
         ["Sunny", "Rainy", "Cold", "Windy"]
     )
 
     colour = st.selectbox(
-        "Choose preferred colour",
+        "Preferred colour",
         [
             "Black", "White", "Blue", "Pink",
             "Red", "Green", "Neutral", "Any colour"
@@ -287,7 +394,7 @@ else:
     )
 
     style = st.selectbox(
-        "Choose your style",
+        "Fashion style",
         [
             "Elegant", "Minimalist", "Classic",
             "Streetwear", "Sporty", "Casual",
@@ -295,7 +402,7 @@ else:
         ]
     )
 
-    if st.button("✨ GENERATE MY AI OUTFIT"):
+    if st.button("GENERATE MY OUTFIT ✨"):
 
         st.session_state.result = recommend_outfit(
             occasion,
@@ -304,7 +411,9 @@ else:
             style
         )
 
-    # ---------------- RESULTS ----------------
+    # ==================================================
+    # OUTFIT RESULTS
+    # ==================================================
 
     if st.session_state.result:
 
@@ -312,25 +421,33 @@ else:
 
         st.divider()
 
-        st.header("💖 Your Outfit Recommendation")
+        st.header("Your Outfit Inspiration")
 
-        st.subheader("Your outfit")
+        st.subheader("The Look")
 
         st.write("👚 **Top / Main piece:**", result["top"])
+
         st.write("👖 **Bottom / Second piece:**", result["bottom"])
+
         st.write("👟 **Footwear:**", result["shoes"])
 
-        st.subheader("✨ Styling Advice")
+        st.divider()
 
-        st.write("🎨 **Colour:**", result["colour_tip"])
-        st.write("🌦️ **Weather:**", result["weather_tip"])
-        st.write("💎 **Style:**", result["style_tip"])
+        st.subheader("Personal Styling Notes")
 
-        st.success("Your outfit recommendation is ready! 💗")
+        st.write("**Colour harmony:**", result["colour_tip"])
+
+        st.write("**Weather styling:**", result["weather_tip"])
+
+        st.write("**Style details:**", result["style_tip"])
+
+        st.success(
+            "Your outfit inspiration is ready! 💗"
+        )
 
     st.divider()
 
-    if st.button("Log out"):
+    if st.button("LOG OUT"):
 
         st.session_state.profile = None
         st.session_state.result = None
@@ -338,42 +455,64 @@ else:
         st.rerun()
 
 
-# ---------------- ABOUT SECTION ----------------
+# ==================================================
+# ABOUT OUTFITORA
+# ==================================================
 
 st.divider()
 
-with st.expander("ℹ️ About OUTFITORA"):
+with st.expander("ABOUT OUTFITORA"):
 
-    st.subheader("Our Mission 💗")
+    st.subheader("Our Mission")
 
     st.write(
         "OUTFITORA is a fashion recommendation system "
-        "designed to help users discover outfit ideas "
-        "based on their preferences."
+        "designed to make everyday styling easier "
+        "and more enjoyable."
     )
 
-    st.subheader("Technology Used")
+    st.subheader("Technology")
 
-    st.write("• Python")
-    st.write("• Streamlit")
-    st.write("• Rule-Based Expert System")
+    st.write("Python")
+    st.write("Streamlit")
+    st.write("Rule-Based Expert System")
 
     st.subheader("How It Works")
 
-    st.write("1. Create a fashion profile.")
-    st.write("2. Select an occasion.")
-    st.write("3. Choose the weather.")
-    st.write("4. Select a preferred colour.")
-    st.write("5. Choose a fashion style.")
-    st.write("6. Generate an outfit recommendation.")
+    st.write(
+        "1. Create your fashion profile.\n"
+        "2. Select an occasion.\n"
+        "3. Choose the weather.\n"
+        "4. Select your preferred colour.\n"
+        "5. Choose your fashion style.\n"
+        "6. Receive an outfit recommendation."
+    )
 
-    st.subheader("Future Improvements")
+    st.subheader("Future Possibilities")
 
     st.write(
-        "• Machine learning recommendations\n"
+        "• Machine-learning recommendations\n"
         "• AI-generated outfit images\n"
-        "• Advanced fashion recognition"
+        "• Clothing recognition\n"
+        "• More personalised styling features"
     )
 
 
-st.caption("OUTFITORA | AI FASHION STYLIST")
+# ==================================================
+# FOOTER
+# ==================================================
+
+st.markdown(
+    """
+    <div style="
+        text-align:center;
+        color:#A47B8C;
+        padding:25px 0;
+        letter-spacing:2px;
+        font-size:12px;">
+        OUTFITORA<br>
+        THE ART OF PERSONAL STYLE
+    </div>
+    """,
+    unsafe_allow_html=True
+)
