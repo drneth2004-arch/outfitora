@@ -1,6 +1,7 @@
 
 import streamlit as st
 import random
+from PIL import Image
 
 # PAGE SETTINGS
 st.set_page_config(
@@ -150,14 +151,13 @@ else:
     )
 
     # UPLOAD CLOTHES
+    
+    # UPLOAD CLOTHES
     st.divider()
 
     st.header("📸 Upload Your Clothes")
 
-    st.write(
-        "Upload pictures of your own clothes "
-        "to create your digital wardrobe."
-    )
+    st.write("Upload one clothing photo at a time.")
 
     categories = [
         "Tops",
@@ -169,16 +169,34 @@ else:
 
     for category in categories:
 
-        files = st.file_uploader(
+        file = st.file_uploader(
             f"Upload your {category}",
             type=["jpg", "jpeg", "png"],
-            accept_multiple_files=True,
-            key=f"upload_{category}"
+            accept_multiple_files=False,
+            key=f"upload_{category}",
+            max_upload_size=2
         )
 
-        if files:
-            st.session_state.wardrobe[category] = files
+        if file is not None:
 
+            try:
+                image = Image.open(file)
+                image.thumbnail((700, 700))
+
+                st.session_state.wardrobe[category] = {
+                    "image": image.copy(),
+                    "name": file.name
+                }
+
+                st.image(
+                    image,
+                    caption=category,
+                    width=220
+                )
+
+            except Exception:
+                st.warning("Please upload a valid image.")
+    
     # DIGITAL WARDROBE
     st.divider()
 
@@ -186,27 +204,19 @@ else:
 
     if st.session_state.wardrobe:
 
-        for category, files in st.session_state.wardrobe.items():
+        for category, item in st.session_state.wardrobe.items():
 
             st.subheader(category)
 
-            cols = st.columns(3)
-
-            for index, file in enumerate(files):
-
-                with cols[index % 3]:
-
-                    st.image(
-                        file,
-                        caption=file.name,
-                        use_container_width=True
-                    )
+            st.image(
+                item["image"],
+                caption=item["name"],
+                width=220
+            )
 
     else:
 
-        st.info(
-            "Your wardrobe is empty. Upload some clothes first!"
-        )
+        st.info("Your wardrobe is empty. Upload some clothes first!")
 
     # OUTFIT PREFERENCES
     st.divider()
