@@ -103,7 +103,110 @@ else:
     )
 
     # RULE-BASED AI RECOMMENDATION ENGINE
-    def recommend_outfit(occasion, weather, colour, style):
+        
+def recommend_outfit(occasion, weather, colour, style):
+
+    outfits = {
+        "Casual": [
+            ("Basic T-shirt", "Straight-leg jeans", "White sneakers"),
+            ("Casual blouse", "Wide-leg trousers", "Flat sandals"),
+            ("Oversized shirt", "Denim jeans", "Canvas shoes")
+        ],
+        "Birthday Party": [
+            ("Satin blouse", "Wide-leg trousers", "Elegant heels"),
+            ("Party top", "Midi skirt", "Strappy sandals"),
+            ("Stylish dress", "Matching accessories", "Flats")
+        ],
+        "Office": [
+            ("Formal shirt", "Tailored trousers", "Loafers"),
+            ("Smart blouse", "Pencil skirt", "Formal flats"),
+            ("Blazer", "Straight-leg trousers", "Closed-toe shoes")
+        ],
+        "University": [
+            ("Casual shirt", "Straight-leg jeans", "Sneakers"),
+            ("Comfortable blouse", "Relaxed trousers", "Flat shoes"),
+            ("Basic top", "Denim skirt", "Canvas shoes")
+        ],
+        "Travel": [
+            ("Comfortable T-shirt", "Jogger trousers", "Walking shoes"),
+            ("Relaxed shirt", "Stretch trousers", "Sneakers"),
+            ("Cotton top", "Comfortable jeans", "Flat shoes")
+        ],
+        "Dinner": [
+            ("Elegant blouse", "Tailored trousers", "Heels or flats"),
+            ("Satin top", "Midi skirt", "Elegant sandals"),
+            ("Classic dress", "Simple accessories", "Flats")
+        ],
+        "Wedding": [
+            ("Elegant dress", "Matching accessories", "Formal shoes"),
+            ("Dressy blouse", "Long skirt", "Elegant sandals"),
+            ("Classic occasion dress", "Delicate jewellery", "Heels or flats")
+        ],
+        "Shopping": [
+            ("Basic top", "Comfortable jeans", "Sneakers"),
+            ("Casual blouse", "Wide-leg trousers", "Flat sandals"),
+            ("Oversized T-shirt", "Denim shorts", "Comfortable shoes")
+        ]
+    }
+
+    styles = [
+        "Elegant", "Minimalist", "Classic",
+        "Streetwear", "Sporty", "Casual", "Bohemian"
+    ]
+
+    weathers = ["Sunny", "Rainy", "Cold", "Windy"]
+    colours = [
+        "Black", "White", "Blue", "Pink",
+        "Red", "Green", "Neutral", "Any colour"
+    ]
+
+    style_index = styles.index(style)
+    weather_index = weathers.index(weather)
+    colour_index = colours.index(colour)
+
+    outfit_index = (
+        style_index + weather_index + colour_index
+    ) % len(outfits[occasion])
+
+    top, bottom, shoes = outfits[occasion][outfit_index]
+
+    weather_tips = {
+        "Sunny": "Choose breathable fabrics and sunglasses.",
+        "Rainy": "Add a light waterproof jacket and suitable shoes.",
+        "Cold": "Layer with a warm cardigan or coat.",
+        "Windy": "Choose a light jacket and secure layers."
+    }
+
+    style_tips = {
+        "Elegant": "Add delicate jewellery and a structured handbag.",
+        "Minimalist": "Keep accessories simple and use clean lines.",
+        "Classic": "Choose timeless pieces and a neat handbag.",
+        "Streetwear": "Try a relaxed jacket and sporty accessories.",
+        "Sporty": "Choose comfortable, activewear-inspired layers.",
+        "Casual": "Keep the outfit relaxed and comfortable.",
+        "Bohemian": "Try flowing layers and natural-looking accessories."
+    }
+
+    colour_tips = {
+        "Black": "Try black with a contrasting accent colour.",
+        "White": "Combine white with cream or soft complementary shades.",
+        "Blue": "Combine blue with white or neutral shades.",
+        "Pink": "Try pink with white, cream or denim.",
+        "Red": "Balance red with black, white or neutral shades.",
+        "Green": "Pair green with cream or beige.",
+        "Neutral": "Combine beige, cream, brown and other neutral shades.",
+        "Any colour": "Choose colours that complement each other."
+    }
+
+    return {
+        "top": top,
+        "bottom": bottom,
+        "shoes": shoes,
+        "weather_tip": weather_tips[weather],
+        "style_tip": style_tips[style],
+        "colour_tip": colour_tips[colour]
+    }
+
 
         occasion_rules = {
             "Casual": ("Comfortable top", "Jeans", "Sneakers"),
