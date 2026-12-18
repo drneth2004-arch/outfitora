@@ -10,25 +10,49 @@ st.set_page_config(
 # SESSION STATE
 if "name" not in st.session_state:
     st.session_state.name = ""
+    
 
 # DESIGN
 st.markdown("""
 <style>
-.stApp {
-    background: #fff5f9;
-    color: #333333;
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background-color: #fff5f9 !important;
+    color: #333333 !important;
 }
-h1, h2, h3 {
-    color: #ad477b !important;
+
+html, body, [class*="css"] {
+    color: #333333 !important;
 }
-.stButton button {
-    background: #ad477b;
-    color: white;
-    border-radius: 12px;
-    width: 100%;
+
+h1, h2, h3, h4, p, label,
+.stMarkdown, .stText,
+[data-testid="stWidgetLabel"] {
+    color: #333333 !important;
 }
+
+input, textarea,
+[data-baseweb="select"] > div {
+    color: #333333 !important;
+    background-color: white !important;
+}
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background-color: #ad477b !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+}
+
+.stButton > button p {
+    color: white !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
+
 
 st.title("👗 OUTFITORA")
 st.caption("YOUR PERSONAL AI FASHION STYLIST")
