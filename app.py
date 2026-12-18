@@ -2,13 +2,14 @@
 import streamlit as st
 import random
 
+# PAGE SETTINGS
 st.set_page_config(
     page_title="OUTFITORA",
     page_icon="👗",
     layout="wide"
 )
 
-# Session settings
+# SESSION STATE
 if "profile" not in st.session_state:
     st.session_state.profile = None
 
@@ -18,57 +19,75 @@ if "wardrobe" not in st.session_state:
 if "outfit" not in st.session_state:
     st.session_state.outfit = None
 
-# Styling
+# DESIGN
 st.markdown("""
 <style>
 .stApp {
     background-color: #fff8fb;
     color: #333333;
 }
-h1, h2, h3, p, label {
-    color: #333333 !important;
+
+[data-testid="stAppViewContainer"] {
+    background-color: #fff8fb;
 }
+
 h1, h2, h3 {
     color: #ad477b !important;
 }
-.stButton > button {
+
+p, label, .stMarkdown {
+    color: #333333 !important;
+}
+
+[data-testid="stWidgetLabel"] {
+    color: #333333 !important;
+}
+
+.stButton > button,
+.stFormSubmitButton > button {
     background-color: #ad477b !important;
     color: white !important;
+    border: none;
     border-radius: 12px;
     width: 100%;
+    padding: 10px;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background-color: #89345f !important;
+    color: white !important;
+}
+
+[data-testid="stFileUploader"] {
+    background-color: #fff0f6;
+    border-radius: 12px;
+    padding: 10px;
 }
 </style>
 """, unsafe_allow_html=True)
 
-.stButton button {
-    background-color: #ad477b;
-    color: white;
-    border-radius: 12px;
-    width: 100%;
-}
-</style>
-""", unsafe_allow_html=True)
-
-# Logo
+# LOGO
 st.title("👗 OUTFITORA")
 st.caption("YOUR PERSONAL AI WARDROBE STYLIST")
 
-# PAGE 1: PROFILE SETUP
+st.divider()
+
+# PAGE 1: PROFILE
 if st.session_state.profile is None:
 
-    st.divider()
-
     st.header("Welcome to OUTFITORA 💗")
-    st.write("Let's create your personal fashion profile!")
+
+    st.write(
+        "Create your profile and discover outfit inspiration!"
+    )
 
     with st.form("profile_form"):
 
-        name = st.text_input(
-            "What is your name?"
-        )
+        name = st.text_input("What is your name?")
 
         age = st.number_input(
-            "Your age",
+            "Your age (optional)",
             min_value=13,
             max_value=100,
             value=18
@@ -76,14 +95,25 @@ if st.session_state.profile is None:
 
         body_shape = st.selectbox(
             "Body shape (optional)",
-            ["Prefer not to say", "Hourglass",
-             "Pear", "Apple", "Rectangle", "Inverted triangle"]
+            [
+                "Prefer not to say",
+                "Hourglass",
+                "Pear",
+                "Apple",
+                "Rectangle",
+                "Inverted triangle"
+            ]
         )
 
         skin_tone = st.selectbox(
             "Skin tone (optional)",
-            ["Prefer not to say", "Fair",
-             "Light", "Medium", "Deep"]
+            [
+                "Prefer not to say",
+                "Fair",
+                "Light",
+                "Medium",
+                "Deep"
+            ]
         )
 
         submitted = st.form_submit_button(
@@ -91,18 +121,22 @@ if st.session_state.profile is None:
         )
 
         if submitted:
+
             if name.strip():
+
                 st.session_state.profile = {
                     "name": name.strip(),
                     "age": age,
                     "body_shape": body_shape,
                     "skin_tone": skin_tone
                 }
+
                 st.rerun()
+
             else:
                 st.warning("Please enter your name.")
 
-# PAGE 2: PERSONAL DASHBOARD
+# PAGE 2: DASHBOARD
 else:
 
     profile = st.session_state.profile
@@ -115,14 +149,14 @@ else:
         "Your wardrobe, your style, your creativity."
     )
 
+    # UPLOAD CLOTHES
     st.divider()
 
-    # CLOTHING UPLOADS
     st.header("📸 Upload Your Clothes")
 
     st.write(
-        "Build your digital wardrobe by uploading "
-        "pictures of your clothing."
+        "Upload pictures of your own clothes "
+        "to create your digital wardrobe."
     )
 
     categories = [
@@ -145,33 +179,52 @@ else:
         if files:
             st.session_state.wardrobe[category] = files
 
-    # DISPLAY WARDROBE
+    # DIGITAL WARDROBE
     st.divider()
+
     st.header("👚 My Digital Wardrobe")
 
-    for category, files in st.session_state.wardrobe.items():
+    if st.session_state.wardrobe:
 
-        st.subheader(category)
+        for category, files in st.session_state.wardrobe.items():
 
-        cols = st.columns(3)
+            st.subheader(category)
 
-        for index, file in enumerate(files):
-            with cols[index % 3]:
-                st.image(
-                    file,
-                    caption=file.name,
-                    use_container_width=True
-                )
+            cols = st.columns(3)
+
+            for index, file in enumerate(files):
+
+                with cols[index % 3]:
+
+                    st.image(
+                        file,
+                        caption=file.name,
+                        use_container_width=True
+                    )
+
+    else:
+
+        st.info(
+            "Your wardrobe is empty. Upload some clothes first!"
+        )
 
     # OUTFIT PREFERENCES
     st.divider()
+
     st.header("✨ Create Your Outfit")
 
     occasion = st.selectbox(
         "Choose occasion",
-        ["Casual", "Birthday Party", "Office",
-         "University", "Travel", "Dinner",
-         "Wedding", "Shopping"]
+        [
+            "Casual",
+            "Birthday Party",
+            "Office",
+            "University",
+            "Travel",
+            "Dinner",
+            "Wedding",
+            "Shopping"
+        ]
     )
 
     weather = st.selectbox(
@@ -181,17 +234,32 @@ else:
 
     colour = st.selectbox(
         "Choose preferred colour",
-        ["Black", "White", "Blue", "Pink",
-         "Red", "Green", "Neutral", "Any colour"]
+        [
+            "Black",
+            "White",
+            "Blue",
+            "Pink",
+            "Red",
+            "Green",
+            "Neutral",
+            "Any colour"
+        ]
     )
 
     style = st.selectbox(
         "Choose your style",
-        ["Elegant", "Minimalist", "Classic",
-         "Streetwear", "Sporty", "Casual",
-         "Bohemian"]
+        [
+            "Elegant",
+            "Minimalist",
+            "Classic",
+            "Streetwear",
+            "Sporty",
+            "Casual",
+            "Bohemian"
+        ]
     )
 
+    # GENERATE OUTFIT
     if st.button("✨ GENERATE MY OUTFIT"):
 
         wardrobe = st.session_state.wardrobe
@@ -205,32 +273,39 @@ else:
         outfit = {}
 
         if "Dresses" in available:
+
             outfit["Dress"] = random.choice(
                 available["Dresses"]
             )
 
         else:
+
             if "Tops" in available:
+
                 outfit["Top"] = random.choice(
                     available["Tops"]
                 )
 
             if "Bottoms" in available:
+
                 outfit["Bottom"] = random.choice(
                     available["Bottoms"]
                 )
 
         if "Shoes" in available:
+
             outfit["Shoes"] = random.choice(
                 available["Shoes"]
             )
 
         if "Accessories" in available:
+
             outfit["Accessory"] = random.choice(
                 available["Accessories"]
             )
 
         if outfit:
+
             st.session_state.outfit = {
                 "items": outfit,
                 "occasion": occasion,
@@ -238,7 +313,11 @@ else:
                 "colour": colour,
                 "style": style
             }
+
         else:
+
+            st.session_state.outfit = None
+
             st.warning(
                 "Please upload some clothes first!"
             )
@@ -249,27 +328,22 @@ else:
         result = st.session_state.outfit
 
         st.divider()
+
         st.header("💖 Your Outfit Inspiration")
 
-        st.write(
-            f"Occasion: {result['occasion']}"
-        )
-        st.write(
-            f"Weather: {result['weather']}"
-        )
-        st.write(
-            f"Colour preference: {result['colour']}"
-        )
-        st.write(
-            f"Style: {result['style']}"
-        )
+        st.write(f"Occasion: {result['occasion']}")
+        st.write(f"Weather: {result['weather']}")
+        st.write(f"Colour: {result['colour']}")
+        st.write(f"Style: {result['style']}")
 
         cols = st.columns(3)
 
         for index, (category, file) in enumerate(
             result["items"].items()
         ):
+
             with cols[index % 3]:
+
                 st.image(
                     file,
                     caption=category,
@@ -278,21 +352,25 @@ else:
 
         st.success(
             "Your outfit has been created using "
-            "items from your wardrobe!"
+            "your uploaded wardrobe!"
         )
 
         st.info(
             "AI clothing recognition and AI-generated "
-            "outfit visuals will be added in the next upgrade."
+            "outfit pictures are planned for the next upgrade."
         )
 
     # LOGOUT
     st.divider()
 
     if st.button("Log out"):
+
         st.session_state.profile = None
         st.session_state.wardrobe = {}
         st.session_state.outfit = None
+
         st.rerun()
 
-    st.caption("OUTFITORA 3.0 | Personal AI Wardrobe Stylist")
+    st.caption(
+        "OUTFITORA 3.1 | Your Personal Wardrobe Stylist"
+    )
